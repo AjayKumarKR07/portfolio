@@ -1,8 +1,9 @@
-import { useState, type MouseEvent } from 'react';
+import { useState } from 'react';
 import { ArrowUpRight, Github } from 'lucide-react';
 import { PROJECTS, type Project, type ProjectCategory } from '../data/portfolio';
 import { ProjectPreview } from './ProjectPreview';
 import { Reveal } from './Reveal';
+import { TiltCard } from './TiltCard';
 
 const CATEGORIES: ('All' | ProjectCategory)[] = ['All', 'Data & ML', 'AI & Full-Stack'];
 
@@ -17,12 +18,6 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
     activeCategory === 'All'
       ? PROJECTS
       : PROJECTS.filter((project) => project.category === activeCategory);
-
-  const handleCardMouseMove = (event: MouseEvent<HTMLElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-    event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`);
-  };
 
   return (
     <section id="work" className="border-t border-white/[0.07] py-24 sm:py-32">
@@ -69,91 +64,97 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           </div>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="perspective-container mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {filtered.map((project, idx) => {
             const isFeatured = filtered.length === 3 && idx === 0;
             return (
               <Reveal key={project.id} delay={idx * 70} className={isFeatured ? 'lg:col-span-2' : ''}>
-                <article
-                  onMouseMove={handleCardMouseMove}
-                  className={`spotlight-card group flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#111114] p-6 transition-colors duration-300 hover:border-white/[0.18] ${
-                    isFeatured ? 'lg:grid lg:grid-cols-12 lg:items-center lg:gap-8' : ''
-                  }`}
+                <TiltCard
+                  maxTilt={isFeatured ? 3 : 4.5}
+                  className="group h-full rounded-2xl border border-white/[0.08] bg-[#111114]/90 backdrop-blur-sm transition-colors duration-300 hover:border-white/[0.2]"
                 >
-                  <div className={`relative z-10 ${isFeatured ? 'lg:col-span-6' : ''}`}>
-                    <div className="mb-5 flex items-center justify-between font-mono text-xs text-zinc-500">
-                      <span className="flex items-center gap-2">
-                        <span className="text-[#e5c687]">{project.index}</span>
-                        <span>/</span>
-                        <span>{project.category}</span>
-                      </span>
-                      <span>{project.year}</span>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => onSelectProject(project)}
-                      className="block w-full text-left focus:outline-none"
-                      aria-label={`Open case study for ${project.title}`}
-                    >
-                      <ProjectPreview variant={project.previewVariant} />
-                    </button>
-                  </div>
-
-                  <div
-                    className={`relative z-10 flex flex-col justify-between ${
-                      isFeatured ? 'mt-6 lg:col-span-6 lg:mt-0' : 'mt-6 flex-1'
+                  <article
+                    className={`relative z-10 flex h-full flex-col justify-between p-6 ${
+                      isFeatured ? 'lg:grid lg:grid-cols-12 lg:items-center lg:gap-8' : ''
                     }`}
                   >
-                    <div>
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3 className="text-xl font-medium tracking-tight text-zinc-50 sm:text-2xl">
-                          {project.title}
-                        </h3>
-                        <span className="font-mono text-[11px] text-zinc-500">{project.context}</span>
+                    <div className={`${isFeatured ? 'lg:col-span-6' : ''}`}>
+                      <div className="mb-5 flex items-center justify-between font-mono text-xs text-zinc-500">
+                        <span className="flex items-center gap-2">
+                          <span className="text-[#e5c687]">{project.index}</span>
+                          <span>/</span>
+                          <span>{project.category}</span>
+                        </span>
+                        <span>{project.year}</span>
                       </div>
-                      <p className="mt-1 text-sm text-[#e5c687]/90">{project.tagline}</p>
-                      <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                        {project.summary}
-                      </p>
+
+                      <button
+                        type="button"
+                        onClick={() => onSelectProject(project)}
+                        className="block w-full text-left transition-transform duration-300 group-hover:[transform:translateZ(18px)] focus:outline-none"
+                        aria-label={`Open case study for ${project.title}`}
+                      >
+                        <ProjectPreview variant={project.previewVariant} />
+                      </button>
                     </div>
 
-                    <div className="mt-6 border-t border-white/[0.07] pt-5">
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.stack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded-md border border-white/[0.07] bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-zinc-300"
-                          >
-                            {tech}
+                    <div
+                      className={`flex flex-col justify-between ${
+                        isFeatured ? 'mt-6 lg:col-span-6 lg:mt-0' : 'mt-6 flex-1'
+                      }`}
+                    >
+                      <div>
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <h3 className="text-xl font-medium tracking-tight text-zinc-50 sm:text-2xl">
+                            {project.title}
+                          </h3>
+                          <span className="font-mono text-[11px] text-zinc-500">
+                            {project.context}
                           </span>
-                        ))}
+                        </div>
+                        <p className="mt-1 text-sm text-[#e5c687]/90">{project.tagline}</p>
+                        <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                          {project.summary}
+                        </p>
                       </div>
 
-                      <div className="mt-5 flex items-center justify-between">
-                        <button
-                          type="button"
-                          onClick={() => onSelectProject(project)}
-                          className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-100 transition-colors hover:text-[#e5c687]"
-                        >
-                          <span>Project Details</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </button>
+                      <div className="mt-6 border-t border-white/[0.07] pt-5">
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.stack.map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-md border border-white/[0.07] bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-zinc-300"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
 
-                        <a
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`${project.title} GitHub repository`}
-                          className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-400 transition-colors hover:text-white"
-                        >
-                          <Github className="h-3.5 w-3.5" />
-                          <span>GitHub</span>
-                        </a>
+                        <div className="mt-5 flex items-center justify-between">
+                          <button
+                            type="button"
+                            onClick={() => onSelectProject(project)}
+                            className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-100 transition-colors hover:text-[#e5c687]"
+                          >
+                            <span>Project Details</span>
+                            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </button>
+
+                          <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`${project.title} GitHub repository`}
+                            className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-400 transition-colors hover:text-white"
+                          >
+                            <Github className="h-3.5 w-3.5" />
+                            <span>GitHub</span>
+                          </a>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </article>
+                  </article>
+                </TiltCard>
               </Reveal>
             );
           })}

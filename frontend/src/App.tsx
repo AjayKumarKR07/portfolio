@@ -8,6 +8,7 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ProjectModal } from './components/ProjectModal';
 import { ProjectsSection } from './components/ProjectsSection';
+import { SceneBackdrop } from './components/SceneBackdrop';
 import { SkillsSection } from './components/SkillsSection';
 import type { Project } from './data/portfolio';
 
@@ -17,8 +18,7 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-[#09090b] text-zinc-100">
-      <div aria-hidden="true" className="editorial-grid pointer-events-none fixed inset-0 z-0" />
-      <div aria-hidden="true" className="editorial-noise pointer-events-none fixed inset-0 z-0" />
+      <SceneBackdrop />
 
       <div className="relative z-10">
         <Navbar onOpenConnect={() => setConnectOpen(true)} />

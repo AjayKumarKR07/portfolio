@@ -13,11 +13,11 @@ function parseOrigins(raw: string | undefined): string[] {
     .filter(Boolean);
 }
 
-const port = Number(process.env.PORT || 8080);
+const port = Number(process.env.PORT || 8081);
 
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
-  port: Number.isFinite(port) && port > 0 ? port : 8080,
+  port: Number.isFinite(port) && port > 0 ? port : 8081,
   corsOrigins: parseOrigins(process.env.CORS_ORIGIN),
   serveStatic:
     process.env.SERVE_STATIC === 'true' || process.env.NODE_ENV === 'production',

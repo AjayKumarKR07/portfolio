@@ -44,8 +44,8 @@ export function ProjectPreview({ variant }: ProjectPreviewProps) {
             <div key={bar.sprint} className="flex flex-1 flex-col items-center gap-1">
               <div
                 style={{ height: `${bar.height}%` }}
-                className={`w-full rounded-t-sm transition-colors ${
-                  idx >= 4 ? 'bg-[#e5c687]/80' : 'bg-white/15 group-hover:bg-white/25'
+                className={`w-full rounded-t-sm transition-all duration-500 group-hover:scale-y-105 ${
+                  idx >= 4 ? 'bg-[#e5c687]/80 group-hover:bg-[#e5c687]' : 'bg-white/15 group-hover:bg-white/25'
                 }`}
               />
             </div>
@@ -84,9 +84,11 @@ export function ProjectPreview({ variant }: ProjectPreviewProps) {
               stroke="#e5c687"
               strokeWidth="2"
               strokeDasharray="4 3"
+              className="animate-dash-flow"
               points="196,28 232,20 272,14"
             />
             <circle cx="196" cy="28" r="3" fill="#e5c687" />
+            <circle cx="272" cy="14" r="5" fill="rgba(52,211,153,0.22)" className="animate-ping" />
             <circle cx="272" cy="14" r="3" fill="#34d399" />
           </svg>
         </div>

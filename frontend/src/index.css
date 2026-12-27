@@ -39,7 +39,15 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
 }
 
-/* Cursor-reactive spotlight card surface */
+/* 3D depth helpers & interactive specular spotlight */
+.perspective-container {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
 .spotlight-card {
   position: relative;
 }
@@ -51,17 +59,73 @@
   border-radius: inherit;
   background: radial-gradient(
     480px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(229, 198, 135, 0.07),
+    rgba(229, 198, 135, 0.09),
     transparent 60%
   );
   opacity: 0;
   transition: opacity 0.35s ease;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 .spotlight-card:hover::before {
   opacity: 1;
+}
+
+/* Keyframe animations */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotateX(68deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(68deg) rotateZ(360deg);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) translateY(14px) scale(0.97) rotateX(4deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) translateY(0) scale(1) rotateX(0deg);
+  }
+}
+
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6.5s ease-in-out infinite;
+}
+
+.animate-orbit-spin {
+  animation: orbit-spin 22s linear infinite;
+}
+
+.animate-modal-in {
+  animation: modal-in 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-dash-flow {
+  animation: dash-flow 2.8s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -72,5 +136,11 @@
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+  .animate-float-slow,
+  .animate-orbit-spin,
+  .animate-modal-in,
+  .animate-dash-flow {
+    animation: none !important;
   }
 }

@@ -12,7 +12,7 @@ Clean split architecture organized into `frontend/` and `backend/`, ready for lo
 │   │   ├── data/portfolio.ts  # Central profile, projects, skills, credentials
 │   │   ├── hooks/             # Reusable reveal, scroll, and modal hooks
 │   │   └── services/          # Typed API client (POST /api/connect)
-│   └── vite.config.ts         # Dev proxy (/api -> http://localhost:8080)
+│   └── vite.config.ts         # Dev proxy (/api -> http://localhost:8081)
 ├── backend/                   # Express + TypeScript API service
 │   ├── src/
 │   │   ├── config/env.ts      # Environment & Cloud Run PORT configuration
@@ -31,7 +31,7 @@ Clean split architecture organized into `frontend/` and `backend/`, ready for lo
 Open two terminals in the project root:
 
 ```powershell
-# Terminal 1 — Backend API (http://localhost:8080)
+# Terminal 1 — Backend API (http://localhost:8081)
 cd c:\Users\ajayk\OneDrive\Desktop\Portpolio\backend
 npm run dev
 
@@ -40,7 +40,7 @@ cd c:\Users\ajayk\OneDrive\Desktop\Portpolio\frontend
 npm run dev
 ```
 
-Vite automatically proxies `/api/*` requests from `http://localhost:5173` to `http://localhost:8080`.
+Vite automatically proxies `/api/*` requests from `http://localhost:5173` to `http://localhost:8081`.
 
 ## Build Both Projects
 

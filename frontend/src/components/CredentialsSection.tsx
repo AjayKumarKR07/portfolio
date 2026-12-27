@@ -1,6 +1,7 @@
 import { Award, BadgeCheck } from 'lucide-react';
 import { ACHIEVEMENTS, CERTIFICATIONS } from '../data/portfolio';
 import { Reveal } from './Reveal';
+import { TiltCard } from './TiltCard';
 
 export function CredentialsSection() {
   return (
@@ -18,29 +19,34 @@ export function CredentialsSection() {
           </h2>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="perspective-container mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
           {ACHIEVEMENTS.map((item, idx) => (
             <Reveal key={item.id} delay={idx * 70}>
-              <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#111114] p-6 transition-colors hover:border-white/[0.18]">
-                <div>
-                  <div className="flex items-center justify-between font-mono text-[11px] text-zinc-500">
-                    <span className="inline-flex items-center gap-1.5 rounded border border-white/[0.08] bg-white/[0.02] px-2 py-0.5 text-[#e5c687]">
-                      <Award className="h-3 w-3" />
-                      Hackathon
-                    </span>
-                    <span>{item.year}</span>
+              <TiltCard
+                maxTilt={5}
+                className="group h-full rounded-2xl border border-white/[0.08] bg-[#111114]/90 p-6 backdrop-blur-sm transition-colors hover:border-white/[0.2]"
+              >
+                <div className="relative z-10 flex h-full flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between font-mono text-[11px] text-zinc-500">
+                      <span className="inline-flex items-center gap-1.5 rounded border border-white/[0.08] bg-white/[0.02] px-2 py-0.5 text-[#e5c687]">
+                        <Award className="h-3 w-3" />
+                        Hackathon
+                      </span>
+                      <span>{item.year}</span>
+                    </div>
+
+                    <h3 className="mt-5 text-lg font-medium leading-snug tracking-tight text-zinc-100 transition-transform duration-300 group-hover:[transform:translateZ(14px)]">
+                      {item.award}
+                    </h3>
+                    <p className="mt-1.5 font-mono text-xs text-zinc-400">{item.event}</p>
                   </div>
 
-                  <h3 className="mt-5 text-lg font-medium leading-snug tracking-tight text-zinc-100">
-                    {item.award}
-                  </h3>
-                  <p className="mt-1.5 font-mono text-xs text-zinc-400">{item.event}</p>
+                  <p className="mt-4 border-t border-white/[0.06] pt-4 text-sm leading-relaxed text-zinc-400">
+                    {item.detail}
+                  </p>
                 </div>
-
-                <p className="mt-4 border-t border-white/[0.06] pt-4 text-sm leading-relaxed text-zinc-400">
-                  {item.detail}
-                </p>
-              </div>
+              </TiltCard>
             </Reveal>
           ))}
         </div>

@@ -2,6 +2,7 @@ import { ArrowUpRight, Github, Instagram, Linkedin, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { Reveal } from './Reveal';
 import { XIcon } from './SocialIcons';
+import { TiltCard } from './TiltCard';
 
 const SOCIAL_CARDS = [
   {
@@ -74,30 +75,35 @@ export function ContactSection({ onOpenConnect }: ContactSectionProps) {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="perspective-container grid grid-cols-1 gap-4 sm:grid-cols-2">
               {SOCIAL_CARDS.map((card, idx) => (
                 <Reveal key={card.label} delay={idx * 65}>
-                  <a
-                    href={card.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#111114] p-6 transition-all duration-300 hover:border-white/[0.2] hover:bg-[#151519]"
+                  <TiltCard
+                    maxTilt={6}
+                    className="group h-full rounded-2xl border border-white/[0.08] bg-[#111114]/90 backdrop-blur-sm transition-colors duration-300 hover:border-white/[0.22]"
                   >
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-zinc-200 transition-colors group-hover:border-[#e5c687]/40 group-hover:text-[#e5c687]">
-                        {card.icon}
+                    <a
+                      href={card.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="relative z-10 flex h-full flex-col justify-between p-6"
+                    >
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-zinc-200 transition-all duration-300 group-hover:[transform:translateZ(20px)] group-hover:border-[#e5c687]/40 group-hover:text-[#e5c687]">
+                          {card.icon}
+                        </div>
+                        <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-200" />
                       </div>
-                      <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-200" />
-                    </div>
 
-                    <div className="mt-6">
-                      <div className="text-base font-medium text-zinc-100">{card.label}</div>
-                      <div className="mt-0.5 font-mono text-xs text-[#e5c687]">{card.handle}</div>
-                      <p className="mt-2.5 text-xs leading-relaxed text-zinc-400">
-                        {card.description}
-                      </p>
-                    </div>
-                  </a>
+                      <div className="mt-6 transition-transform duration-300 group-hover:[transform:translateZ(12px)]">
+                        <div className="text-base font-medium text-zinc-100">{card.label}</div>
+                        <div className="mt-0.5 font-mono text-xs text-[#e5c687]">{card.handle}</div>
+                        <p className="mt-2.5 text-xs leading-relaxed text-zinc-400">
+                          {card.description}
+                        </p>
+                      </div>
+                    </a>
+                  </TiltCard>
                 </Reveal>
               ))}
             </div>

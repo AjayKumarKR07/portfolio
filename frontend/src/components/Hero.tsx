@@ -1,6 +1,8 @@
+import { useCallback, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Github, Instagram, Linkedin } from 'lucide-react';
 import profilePhoto from '../assets/profile.jpg';
 import { PROFILE } from '../data/portfolio';
+import { CornerMosaicCanvas } from './MosaicPortrait';
 import { Reveal } from './Reveal';
 import { XIcon } from './SocialIcons';
 import { TiltCard } from './TiltCard';
@@ -10,36 +12,63 @@ interface HeroProps {
 }
 
 export function Hero({ onOpenConnect }: HeroProps) {
-  return (
-    <section id="top" className="relative pt-28 pb-20 sm:pt-36 sm:pb-24">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="flex flex-col items-center text-center">
-          {/* Centered circular portrait with 3D perspective tilt & orbital halo */}
-          <Reveal>
-            <div className="perspective-container relative mb-7">
-              <div
-                aria-hidden="true"
-                className="animate-float-slow pointer-events-none absolute -inset-6 -z-10 rounded-full bg-radial from-[#e5c687]/18 via-transparent to-transparent blur-2xl"
-              />
-              <div
-                aria-hidden="true"
-                className="animate-orbit-spin pointer-events-none -inset-3 absolute -z-10 rounded-full border border-[#e5c687]/25"
-              />
+  const heroRef = useRef<HTMLElement | null>(null);
+  const portraitRef = useRef<HTMLButtonElement | null>(null);
 
-              <TiltCard
-                maxTilt={10}
-                className="group rounded-full border border-white/[0.15] bg-[#111114]/90 p-1.5 shadow-2xl backdrop-blur-sm transition-colors duration-300 hover:border-[#e5c687]/45"
+  const [photoVisible, setPhotoVisible] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+  const [replayTick, setReplayTick] = useState(0);
+
+  const handlePhotoReveal = useCallback(() => {
+    setPhotoVisible(true);
+  }, []);
+
+  const handleReplay = () => {
+    setPhotoVisible(false);
+    setReplayTick((tick) => tick + 1);
+  };
+
+  return (
+    <section ref={heroRef} id="top" className="relative overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-24">
+      {/* Corner-to-center slow mosaic assembly canvas */}
+      <CornerMosaicCanvas
+        stageRef={heroRef}
+        targetRef={portraitRef}
+        replayTick={replayTick}
+        onPhotoReveal={handlePhotoReveal}
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-6">
+        <div className="flex flex-col items-center text-center">
+          <div className="perspective-container relative mb-7 flex items-center justify-center">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute h-56 w-56 rounded-full bg-radial from-white/18 via-[#e5c687]/14 to-transparent blur-2xl"
+            />
+
+            <TiltCard maxTilt={10} className="group relative rounded-full">
+              <button
+                ref={portraitRef}
+                type="button"
+                onClick={handleReplay}
+                title="Click to replay corner-to-center mosaic animation"
+                aria-label="Replay portrait animation"
+                className="relative flex h-40 w-40 items-center justify-center rounded-full border-2 border-[#e5c687]/45 bg-[#141418] p-1 shadow-[0_0_55px_rgba(229,198,135,0.16)] transition-all duration-300 hover:border-[#e5c687] sm:h-44 sm:w-44"
               >
-                <div className="relative h-36 w-36 overflow-hidden rounded-full border border-white/[0.12] bg-zinc-200 transition-transform duration-300 group-hover:[transform:translateZ(18px)] sm:h-44 sm:w-44">
+                <div className="relative h-full w-full overflow-hidden rounded-full bg-[#141418]">
                   <img
                     src={profilePhoto}
                     alt={`${PROFILE.name} — ${PROFILE.role}`}
-                    className="h-full w-full scale-[1.06] object-cover object-[50%_14%] brightness-[0.96] contrast-[1.03] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.11]"
+                    className={`h-full w-full scale-[1.06] object-cover object-[50%_18%] brightness-[1.04] contrast-[1.02] transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.1] ${
+                      photoVisible ? 'opacity-100' : 'opacity-0'
+                    }`}
                   />
                 </div>
-              </TiltCard>
-            </div>
-          </Reveal>
+              </button>
+            </TiltCard>
+          </div>
 
           <Reveal delay={60}>
             <div className="mb-6 flex flex-col items-center gap-2.5 text-xs text-zinc-400">
